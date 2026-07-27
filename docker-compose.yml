@@ -1,0 +1,49 @@
+services:
+  dynamics-mcp:
+    build:
+      context: ../dynamics-mcp
+    env_file:
+      - ./.env
+    expose:
+      - "8010"
+    restart: unless-stopped
+
+  wiki-mcp:
+    build:
+      context: ../wiki-mcp
+    env_file:
+      - ./.env
+    expose:
+      - "8010"
+    restart: unless-stopped
+
+  jira-mcp:
+    build:
+      context: ../jira-mcp
+    env_file:
+      - ./.env
+    expose:
+      - "8010"
+    restart: unless-stopped
+
+  newrelic-mcp:
+    build:
+      context: ../newrelic-mcp
+    env_file:
+      - ./.env
+    expose:
+      - "8010"
+    restart: unless-stopped
+
+  gateway:
+    image: caddy:2-alpine
+    ports:
+      - "8800:8000"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - dynamics-mcp
+      - wiki-mcp
+      - jira-mcp
+      - newrelic-mcp
+    restart: unless-stopped

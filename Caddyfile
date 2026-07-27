@@ -1,0 +1,18 @@
+:8000 {
+	# host port is mapped in docker-compose.yml (8800:8000)
+	handle_path /dynamics/* {
+		reverse_proxy dynamics-mcp:8010
+	}
+
+	handle_path /wiki/* {
+		reverse_proxy wiki-mcp:8010
+	}
+
+	handle_path /jira/* {
+		reverse_proxy jira-mcp:8010
+	}
+
+	handle_path /newrelic/* {
+		reverse_proxy newrelic-mcp:8010
+	}
+}

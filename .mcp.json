@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "dynamics": {
+      "type": "http",
+      "url": "http://localhost:8800/dynamics/mcp"
+    },
+    "wiki": {
+      "type": "http",
+      "url": "http://localhost:8800/wiki/mcp"
+    },
+    "jira": {
+      "type": "http",
+      "url": "http://localhost:8800/jira/mcp/"
+    },
+    "newrelic": {
+      "type": "http",
+      "url": "http://localhost:8800/newrelic/mcp"
+    }
+  }
+}
