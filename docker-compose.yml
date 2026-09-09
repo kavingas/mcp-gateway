@@ -35,6 +35,24 @@ services:
       - "8010"
     restart: unless-stopped
 
+  # snowplow-es-mcp:
+  #   build:
+  #     context: ../snowplow-es-mcp
+  #   env_file:
+  #     - ./.env
+  #   expose:
+  #     - "8010"
+  #   restart: unless-stopped
+
+  grpcurl-mcp:
+    build:
+      context: ../grpcurl-mcp
+    env_file:
+      - ./.env
+    expose:
+      - "8010"
+    restart: unless-stopped
+
   gateway:
     image: caddy:2-alpine
     ports:
@@ -46,4 +64,6 @@ services:
       - wiki-mcp
       - jira-mcp
       - newrelic-mcp
+      # - snowplow-es-mcp
+      - grpcurl-mcp
     restart: unless-stopped

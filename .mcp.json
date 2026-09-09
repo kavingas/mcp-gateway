@@ -15,6 +15,14 @@
     "newrelic": {
       "type": "http",
       "url": "http://localhost:8800/newrelic/mcp"
+    },
+    "snowplow-es": {
+      "type": "http",
+      "url": "http://localhost:8800/snowplow-es/mcp/"
+    },
+    "grpcurl": {
+      "type": "http",
+      "url": "http://localhost:8800/grpcurl/mcp"
     }
   }
 }

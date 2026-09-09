@@ -15,4 +15,12 @@
 	handle_path /newrelic/* {
 		reverse_proxy newrelic-mcp:8010
 	}
+
+	handle_path /snowplow-es/* {
+		reverse_proxy snowplow-es-mcp:8010
+	}
+
+	handle_path /grpcurl/* {
+		reverse_proxy grpcurl-mcp:8010
+	}
 }
