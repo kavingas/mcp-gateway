@@ -13,6 +13,11 @@ services:
       context: ../wiki-mcp
     env_file:
       - ./.env
+    environment:
+      WIKI_ATTACHMENT_DIR: /attachments
+      WIKI_ATTACHMENT_HOST_DIR: ${HOME}/VSCodeProjects/wiki-mcp/attachment-files
+    volumes:
+      - ../wiki-mcp/attachment-files:/attachments
     expose:
       - "8010"
     restart: unless-stopped
@@ -22,8 +27,37 @@ services:
       context: ../jira-mcp
     env_file:
       - ./.env
+    environment:
+      PATCH_INDEX_DB: /data/patch_index.db
+      JIRA_ATTACHMENT_DIR: /attachments
+      JIRA_ATTACHMENT_HOST_DIR: ${HOME}/VSCodeProjects/jira-mcp/attachment-files
+    volumes:
+      - jira-mcp-data:/data
+      - ../jira-mcp/attachment-files:/attachments
     expose:
       - "8010"
+    restart: unless-stopped
+
+  # Runs sync_patch_index 30 minutes after start, then every PATCH_SYNC_INTERVAL seconds (default daily).
+  jira-patch-sync:
+    image: curlimages/curl:latest
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - |
+        sleep $${PATCH_SYNC_DELAY:-1800}
+        while true; do
+          echo "$$(date -u) starting patch index sync"
+          for i in $$(seq 1 20); do
+            out=$$(curl -s -m 280 -X POST http://jira-mcp:8010/mcp/ \
+              -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+              -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"sync_patch_index","arguments":{}}}')
+            echo "$$out" | grep -o '"text":"[^"]*"'
+            echo "$$out" | grep -q "Pass complete" && break
+          done
+          sleep $${PATCH_SYNC_INTERVAL:-86400}
+        done
+    depends_on:
+      - jira-mcp
     restart: unless-stopped
 
   newrelic-mcp:
@@ -43,6 +77,15 @@ services:
   #   expose:
   #     - "8010"
   #   restart: unless-stopped
+
+  snowplow-events-mcp:
+    build:
+      context: ../snowplow-events-mcp
+    env_file:
+      - ./.env
+    expose:
+      - "8010"
+    restart: unless-stopped
 
   grpcurl-mcp:
     build:
@@ -65,5 +108,9 @@ services:
       - jira-mcp
       - newrelic-mcp
       # - snowplow-es-mcp
+      - snowplow-events-mcp
       - grpcurl-mcp
     restart: unless-stopped
+
+volumes:
+  jira-mcp-data:

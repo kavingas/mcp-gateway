@@ -20,6 +20,10 @@
 		reverse_proxy snowplow-es-mcp:8010
 	}
 
+	handle_path /snowplow-events/* {
+		reverse_proxy snowplow-events-mcp:8010
+	}
+
 	handle_path /grpcurl/* {
 		reverse_proxy grpcurl-mcp:8010
 	}

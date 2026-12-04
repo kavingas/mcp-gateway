@@ -20,6 +20,10 @@
       "type": "http",
       "url": "http://localhost:8800/snowplow-es/mcp/"
     },
+    "snowplow-events": {
+      "type": "http",
+      "url": "http://localhost:8800/snowplow-events/mcp/"
+    },
     "grpcurl": {
       "type": "http",
       "url": "http://localhost:8800/grpcurl/mcp"
